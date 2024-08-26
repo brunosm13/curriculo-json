@@ -80,8 +80,17 @@ class Util{
     }
 
     static validarData(dataString, minDias, maxDias) {
-        // Converte a string de data no formato dd/mm/aaaa para um objeto Date
-        const data = this.converteDataBR(dataString);
+        let data= "";
+
+        // Validador do formato da data
+        const partes = dataString.split("-");
+        if(partes.length ==0)
+            //dd/mm/aaaa
+            // Converte a string de data no formato dd/mm/aaaa para um objeto Date
+            data = this.converteDataBR(dataString);
+        else
+            //aaaa-mm-dd
+            data = new Date(dataString);
 
         // Calcula as datas mínima e máxima com base na quantidade de dias
         const hoje = new Date();
@@ -112,6 +121,13 @@ class Util{
 
     static validarGrupo(valor, minimo, maximo) {
         return valor.length >= minimo && valor.length <= maximo;
+    }
+
+    static validarLista(campo) {
+        if (campo.selectedIndex== 0)
+            return '';
+
+        return campo.options[campo.selectedIndex].text;
     }
 }
 

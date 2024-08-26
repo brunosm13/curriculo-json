@@ -59,49 +59,49 @@ class CurriculoFormView {
         
         //Titulo do Curriculo
         let titulo= this.campos.find(campo => campo.txtTitulo).txtTitulo;
-        let txtTitulo= HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal,titulo.texto,'col-12','',Object.keys(titulo)[0],['CURRICULUM VITAE'],false,true);
+        let txtTitulo= HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal,titulo.texto,'col-12','',titulo.campo,['CURRICULUM VITAE'],false,true);
         cardbodyCurriculo.appendChild(txtTitulo);
 
         //Última atualização
         let atualizadoEm= this.campos.find(campo => campo.txtUltimaAtualizacao).txtUltimaAtualizacao;
-        let txtUltimaAtualizacao= HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal,atualizadoEm.texto,'col-12','Ex: Última atualização em maio de 2024',Object.keys(atualizadoEm)[0],[],true);
+        let txtUltimaAtualizacao= HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal,atualizadoEm.texto,'col-12','Ex: Última atualização em maio de 2024',atualizadoEm.campo,[],true);
         cardbodyCurriculo.appendChild(txtUltimaAtualizacao);
-        const _txtUltimaAtualizacao= txtUltimaAtualizacao.querySelector("#"+Object.keys(atualizadoEm)[0])
+        const _txtUltimaAtualizacao= txtUltimaAtualizacao.querySelector("#"+atualizadoEm.campo)
         this.validarCampo(_txtUltimaAtualizacao, atualizadoEm.campo);
         
         //Nome Completo
         let nome = this.campos.find(campo => campo.txtNome).txtNome;
-        let txtNome = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal, nome.texto, 'col-12', 'Ex: Maria Martins de Andrade', Object.keys(nome)[0], [], true);
+        let txtNome = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.textoNormal, nome.texto, 'col-12', 'Ex: Maria Martins de Andrade', nome.campo, [], true);
         cardbodyCurriculo.appendChild(txtNome);
-        const _txtNome = txtNome.querySelector("#" + Object.keys(nome)[0]);
+        const _txtNome = txtNome.querySelector("#" + nome.campo);
         this.validarCampo(_txtNome, nome.campo);
 
         //Data de Nascimento
         let dataNascimento = this.campos.find(campo => campo.dtDataNascimento).dtDataNascimento;
-        let dtDataNascimento = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.data, dataNascimento.texto, 'col-sm-6', '', Object.keys(dataNascimento)[0], [], true);
+        let dtDataNascimento = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.data, dataNascimento.texto, 'col-sm-6', '', dataNascimento.campo, [], true);
         cardbodyCurriculo.appendChild(dtDataNascimento);
-        const _dtDataNascimento = dtDataNascimento.querySelector("#" + Object.keys(dataNascimento)[0]);
+        const _dtDataNascimento = dtDataNascimento.querySelector("#" + dataNascimento.campo);
         this.validarCampo(_dtDataNascimento, dataNascimento.campo);
 
         //Estado Cívil 
         let estadoCivil = this.campos.find(campo => campo.cbEstadoCivil).cbEstadoCivil;
-        let cbEstadoCivil = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.selecaoUnica, estadoCivil.texto, 'col-sm-6', '', Object.keys(estadoCivil)[0], ['Selecione seu estado cívil...', 'Solteiro(a)', 'Casado(a)', 'Divorciado(a)', 'Viúvo(a)', 'Separado(a)'], true);
+        let cbEstadoCivil = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.selecaoUnica, estadoCivil.texto, 'col-sm-6', '', estadoCivil.campo, ['Selecione seu estado cívil...', 'Solteiro(a)', 'Casado(a)', 'Divorciado(a)', 'Viúvo(a)', 'Separado(a)'], true);
         cardbodyCurriculo.appendChild(cbEstadoCivil);
-        const _cbEstadoCivil = cbEstadoCivil.querySelector("#" + Object.keys(estadoCivil)[0]);
+        const _cbEstadoCivil = cbEstadoCivil.querySelector("#" + estadoCivil.campo);
         this.validarCampo(_cbEstadoCivil, estadoCivil.campo);
 
         //E-mail 
         let emailPessoal = this.campos.find(campo => campo.txtEmail).txtEmail;
-        let txtEmail = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.email, emailPessoal.texto, 'col-12', 'Ex: maria.andrade@gmail.com', Object.keys(emailPessoal)[0], [], true);
+        let txtEmail = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.email, emailPessoal.texto, 'col-12', 'Ex: maria.andrade@gmail.com', emailPessoal.campo, [], true);
         cardbodyCurriculo.appendChild(txtEmail);
-        const _txtEmail = txtEmail.querySelector("#" + Object.keys(emailPessoal)[0]);
+        const _txtEmail = txtEmail.querySelector("#" + emailPessoal.campo);
         this.validarCampo(_txtEmail, emailPessoal.campo);
 
         //LinkedIn
         let linkedIn = this.campos.find(campo => campo.txtLinkedIn).txtLinkedIn;
-        let txtLinkedIn = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.link, linkedIn.texto, 'col-12', 'Ex: https://www.linkedin.com/in/mariandra/', Object.keys(linkedIn)[0]);
+        let txtLinkedIn = HtmlBootstrap.criarInput(HtmlBootstrap.tipoCampo.link, linkedIn.texto, 'col-12', 'Ex: https://www.linkedin.com/in/mariandra/', linkedIn.campo);
         cardbodyCurriculo.appendChild(txtLinkedIn);
-        const _txtLinkedIn = txtLinkedIn.querySelector("#" + Object.keys(linkedIn)[0]);
+        const _txtLinkedIn = txtLinkedIn.querySelector("#" + linkedIn.campo);
         this.validarCampo(_txtLinkedIn, linkedIn.campo);
 
         // FORMAÇÃO ACADÊMICA
@@ -305,13 +305,13 @@ class CurriculoFormView {
         let cardbodyInformacoesBasicas= document.querySelector('.cardbodyInformacoesBasicas');
     
         let jsonBody= {
-            "atualizadoEm": document.getElementById('txtUltimaAtualizacao').value,
-            "titulo": document.getElementById('txtTitulo').value,
-            "nome": document.getElementById('txtNome').value,
-            "dataNascimento": Util.converteParaDataBR(document.getElementById('dtDataNascimento').value),
-            "estadoCivil": document.getElementById('cbEstadoCivil').options[document.getElementById('cbEstadoCivil').selectedIndex].text, 
-            "emailPessoal": document.getElementById('txtEmail').value,
-            "linkedIn": document.getElementById('txtLinkedIn').value,
+            "atualizadoEm": document.getElementById('atualizadoEm').value,
+            "titulo": document.getElementById('titulo').value,
+            "nome": document.getElementById('nome').value,
+            "dataNascimento": Util.converteParaDataBR(document.getElementById('dataNascimento').value),
+            "estadoCivil": Util.validarLista(document.getElementById('estadoCivil')), 
+            "emailPessoal": document.getElementById('emailPessoal').value,
+            "linkedIn": document.getElementById('linkedIn').value,
             "formacoes": [],
             "experiencias": [],
             "CursosTreinamentosCertificacoes": [],

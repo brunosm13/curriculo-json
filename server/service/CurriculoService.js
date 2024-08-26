@@ -36,13 +36,13 @@ class CurriculoService {
 
         // Configuração de validação de campos -- Informações Principais
         this.validacoes = {
-            atualizadoEm: { id:'txtUltimaAtualizacao', nome:'Última atualização do Currículo', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
-            titulo: { id:'txtTitulo', nome:'Título', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
-            nome: { id:'txtNome', nome:'Nome Completo', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
-            dataNascimento: { id:'dtDataNascimento', nome:'Data de Nascimento', tipo: 'data', min: -73000, max: 0, obrigatorio: true},
-            estadoCivil: { id:'cbEstadoCivil', nome:'Estado Cívil', tipo: 'lista', min: 5, max: 50, obrigatorio: true},
-            emailPessoal: { id:'txtEmail', nome:'Email pessoal', tipo: 'email', min: 5, max: 150, obrigatorio: true},
-            linkedIn: { id:'txtLinkedIn', nome:'LinkedIn', tipo: 'link', min: 5, max: 200, obrigatorio: false},
+            atualizadoEm: { id:'atualizadoEm', nome:'Última atualização do Currículo', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
+            titulo: { id:'titulo', nome:'Título', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
+            nome: { id:'nome', nome:'Nome Completo', tipo: 'texto', min: 5, max: 150, obrigatorio: true},
+            dataNascimento: { id:'dataNascimento', nome:'Data de Nascimento', tipo: 'data', min: -73000, max: 0, obrigatorio: true},
+            estadoCivil: { id:'estadoCivil', nome:'Estado Cívil', tipo: 'lista', min: 1, max: 1, obrigatorio: true},
+            emailPessoal: { id:'emailPessoal', nome:'Email pessoal', tipo: 'email', min: 5, max: 150, obrigatorio: true},
+            linkedIn: { id:'linkedIn', nome:'LinkedIn', tipo: 'link', min: 5, max: 200, obrigatorio: false},
             formacoes: {id:'cardbodyFormacoes', nome:'FORMAÇÕES ACADÊMICAS', tipo: 'grupo', min: 1, max: 50, obrigatorio: true},
             experiencias: {id:'cardbodyExperiencias#', nome:'EXPERIÊNCIAS PROFISSIONAIS', tipo: 'grupo', min: 1, max: 50, obrigatorio: true},
             CursosTreinamentosCertificacoes: {id:'cardbodyCursosTreinamentosCertificacoes', nome:'CURSOS, TREINAMENTOS E CERTIFICAÇÕES', tipo: 'grupo', min: 1, max: 50, obrigatorio: true},

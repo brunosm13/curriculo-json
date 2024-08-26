@@ -1,7 +1,7 @@
 import express from 'express'; // Servidor Node
 import path from 'path'; //Pegar caminho de arquivo
 import fs from 'fs'; //Leitura de Arquivo
-import {fileURLToPath } from 'url'; //Corrigir caminho
+import {fileURLToPath} from 'url'; //Corrigir caminho
 
 //Rotas
 import curriculoRoute from './server/route/CurriculoRoute.js'; // Rota de Curriculo
