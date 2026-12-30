@@ -4,6 +4,7 @@ import fs from 'fs'; //Leitura de Arquivo
 import {fileURLToPath } from 'url'; //Corrigir caminho
 import curriculoRoute from './server/route/CurriculoRoute.js'; // Rota de Curriculo
 import fonteRoute from './server/route/FonteRoute.js'; // Rota da Configuração da Fonte
+import forcarHttps from './forcar-https.js'; // Leva o http para o https
 import Util from './server/util/Util.js'; // Para tratar o arquivo PEM do SSL
 import https from 'https'; // Módulo HTTPS do Node.js
 import http from 'http'; // Módulo HTTP do Node.js
@@ -22,6 +23,8 @@ const PORT_HTTPS = process.env.PORT_HTTPS || 21124; // Porta HTTPS 443
 const HOST = process.env.HOST || link.PRODUCAO; // O host do servidor
 
 const credentials = Util.lerArquivoPEM(fs,'./server/ssl/brunosmacario.com.br.pem'); // Arquivo PEM SSL
+
+app.use(forcarHttps); // Antes de tudo: leva o http para o https.
 
 // Middleware para servir arquivos estáticos da pasta 'public'
 app.use(express.static(path.join(__dirname, 'public')));
