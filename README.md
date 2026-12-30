@@ -1,3 +1,5 @@
+Esta versão está diferente da que está no ar. Não publicar no site.
+
 # Currículo Online
 
 Este é um projeto para exibir um currículo online utilizando Node.js, HTML e Bootstrap. Ele carrega dados dinamicamente a partir de arquivos JSON para construir a página de currículo.
